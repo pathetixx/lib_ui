@@ -10,6 +10,7 @@
 #include "base/debug_log.h"
 #include "base/base_file_utilities.h"
 #include "ui/text/text_shaper.h"
+#include "ayu/ayu_ui_settings.h"
 
 #include <atomic>
 
@@ -128,7 +129,9 @@ bool LoadCustomFont(const QString &filePath) {
 }
 
 [[nodiscard]] QString ManualMonospaceFont() {
+	const auto monoFont = AyuUiSettings::getMonoFont().isEmpty() ? "Cascadia Mono"_q : AyuUiSettings::getMonoFont();
 	const auto kTryFirst = std::initializer_list<QString>{
+		monoFont,
 		u"Cascadia Mono"_q,
 		u"Consolas"_q,
 		u"Liberation Mono"_q,
